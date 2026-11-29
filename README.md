@@ -6,6 +6,9 @@ Choose a cache serving mode from stored age, local elapsed time and grace policy
 
 Starting freshness at zero on every cache hop can keep stale content alive. Carry the stored age forward before applying grace. [IETF RFC 9111, freshness](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-sanderling](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-sanderling.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-sanderling)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-sanderling** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-sanderling-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/sanderling#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-sanderling-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-sanderling-starter-0.1.0.zip)
