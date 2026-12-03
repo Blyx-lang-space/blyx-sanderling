@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(sanderling_batch_header());
+    println!(sanderling_batch_record("8.0\t100.0\t105.0\t10.0\t6.0\t0.0"));
+    println!(sanderling_batch_record("8.0\t100.0\t105.0\t10.0\t6.0\t1.0"));
+}

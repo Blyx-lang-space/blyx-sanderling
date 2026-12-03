@@ -1,0 +1,39 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use sanderling;
+
+pub fn sanderling_batch_header() -> str { "age_at_store\tstored\tnow\tlifetime\tgrace\tmandatory" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn sanderling_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 6 { return [-1]; }
+    let raw_age_at_store = text_trim(args_at(fields, 0));
+    if !text_is_number(raw_age_at_store) { return [1]; }
+    let age_at_store = text_number(raw_age_at_store);
+    let raw_stored = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_stored) { return [2]; }
+    let stored = text_number(raw_stored);
+    let raw_now = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_now) { return [3]; }
+    let now = text_number(raw_now);
+    let raw_lifetime = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_lifetime) { return [4]; }
+    let lifetime = text_number(raw_lifetime);
+    let raw_grace = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_grace) { return [5]; }
+    let grace = text_number(raw_grace);
+    let raw_mandatory = text_trim(args_at(fields, 5));
+    if !text_is_number(raw_mandatory) { return [6]; }
+    let mandatory = text_number(raw_mandatory);
+    let result = sanderling_lookup(age_at_store, stored, now, lifetime, grace, mandatory);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
