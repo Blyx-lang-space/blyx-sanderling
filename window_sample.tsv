@@ -1,0 +1,3 @@
+trace_id	mandatory	grace	lifetime	now	stored	age_at_store
+request-42	0.0	6.0	10.0	105.0	100.0	8.0
+request-42	1.0	6.0	10.0	105.0	100.0	8.0

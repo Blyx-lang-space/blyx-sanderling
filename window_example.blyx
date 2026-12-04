@@ -1,0 +1,11 @@
+use std::cli;
+use std::text;
+use window;
+use batch;
+
+fn main() {
+    let binding = sanderling_bind_columns("trace_id\tmandatory\tgrace\tlifetime\tnow\tstored\tage_at_store");
+    let result = sanderling_bound_record(binding, "request-42\t0.0\t6.0\t10.0\t105.0\t100.0\t8.0");
+    println!("Bound result");
+    println!(result);
+}
